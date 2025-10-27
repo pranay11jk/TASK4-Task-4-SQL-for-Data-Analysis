@@ -1,0 +1,163 @@
+Task 4: SQL for Data Analysis
+🎯 Objective
+
+The goal of this task is to use SQL queries to extract and analyze data from a dataset stored in a SQLite database.
+We apply various SQL operations such as selection, filtering, grouping, joining, subqueries, aggregates, creating views, and optimizing with indexes.
+
+🛠️ Tools & Technologies Used
+
+Language: Python
+
+Database: SQLite (via sqlite3 module)
+
+Libraries: pandas, sqlite3, os
+
+Dataset: olist_order_payments_dataset.csv
+
+Output Folder: C:\Users\Khan\Desktop\TASK4\outputs
+
+🧩 Step-by-Step Process
+1️⃣ Load Dataset into SQLite
+
+Loaded the CSV file into a SQLite database named task4.db.
+
+Created a connection using sqlite3.connect().
+
+Saved the dataset as a table named payments.
+
+Created a small dummy table products for JOIN operations.
+
+Code snippet:
+
+import sqlite3, pandas as pd, os
+payments = pd.read_csv("olist_order_payments_dataset.csv")
+conn = sqlite3.connect("task4.db")
+payments.to_sql("payments", conn, if_exists="replace", index=False)
+
+2️⃣ Verified Tables in Database
+
+Used SQL to confirm that both tables were created successfully:
+
+SELECT name FROM sqlite_master WHERE type='table';
+
+
+Output:
+
+payments
+products
+
+3️⃣ SQL Queries Implemented
+A. SELECT / WHERE / ORDER BY / GROUP BY
+
+Performed data exploration and filtering.
+
+Selecting records
+
+Filtering using WHERE
+
+Ordering results
+
+Grouping and aggregating with GROUP BY
+
+Example:
+
+SELECT payment_type, AVG(payment_value) AS avg_payment
+FROM payments
+GROUP BY payment_type;
+
+B. JOINS (INNER, LEFT, RIGHT)
+
+Demonstrated data merging between tables.
+
+INNER JOIN: Matching records from both tables
+
+LEFT JOIN: All from left + matches from right
+
+Simulated RIGHT JOIN using reversed LEFT JOIN
+
+Example:
+
+SELECT p.order_id, p.payment_value, pr.product_category
+FROM payments p
+INNER JOIN products pr ON p.order_id = pr.order_id;
+
+C. SUBQUERIES
+
+Used nested queries to extract dynamic results.
+
+Payments above average
+
+Top 3 highest payments
+
+Orders matching conditions in another table
+
+Example:
+
+SELECT order_id, payment_value
+FROM payments
+WHERE payment_value > (SELECT AVG(payment_value) FROM payments);
+
+D. AGGREGATE FUNCTIONS
+
+Applied SQL functions like SUM(), AVG(), MAX(), MIN(), and COUNT().
+
+Calculated total and average payments
+
+Counted records by type
+
+Summed values by installments
+
+Example:
+
+SELECT payment_type, COUNT(*) AS count_type
+FROM payments
+GROUP BY payment_type;
+
+E. VIEWS FOR ANALYSIS
+
+Created virtual tables (views) for repeated analysis queries.
+
+High-value payments
+
+Average payments by type
+
+Product-payment summary
+
+Example:
+
+CREATE VIEW high_value_payments AS
+SELECT * FROM payments WHERE payment_value > 100;
+
+F. INDEX OPTIMIZATION
+
+Created and dropped indexes to improve query performance.
+
+Indexed key columns (order_id, payment_type, etc.)
+
+Demonstrated index removal with DROP INDEX
+
+Example:
+
+CREATE INDEX idx_payment_value ON payments(payment_value);
+
+4️⃣ Running and Saving Results
+
+All SQL queries were executed directly in Python.
+
+Each query output was printed on screen and saved as a CSV file in the outputs folder.
+
+A .sql file (task4_queries.sql) was generated containing all SQL statements.
+
+5️⃣ Outputs Generated
+
+✅ Database file: task4.db
+✅ SQL file: task4_queries.sql
+✅ Query outputs: Multiple CSVs saved in outputs/ folder
+✅ Console print: Each query result preview shown in output window
+
+📘 Example Output Screenshot
+
+Each query execution displayed:
+
+✅ Executed: SELECT payment_type, AVG(payment_value)... 
+Saved -> C:\Users\Khan\Desktop\TASK4\outputs\avg_payment_output.csv
