@@ -1,0 +1,6 @@
+seq,name,unique,origin,partial
+0,idx_desc_length,0,c,0
+1,idx_length_height,0,c,0
+2,idx_photos,0,c,0
+3,idx_weight,0,c,0
+4,idx_category,0,c,0
